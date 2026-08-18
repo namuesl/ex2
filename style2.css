@@ -1,0 +1,101 @@
+/* 1. 전체 분위기 설정: 밝고 깨끗한 라이트 모드 */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa; /* 밝은 회색 바탕 (눈이 편안함) */
+    color: #212529;            /* 짙은 차콜색 글자 (가독성 최우선) */
+    font-family: 'Pretendard', sans-serif;
+    display: block; 
+    height: auto;
+    overflow-y: visible;
+}
+
+/* 4. 네비게이션 디자인: 투명한 흰색 배경 */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 25px 0;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(248, 249, 250, 0.85); /* 바탕색과 맞춘 반투명 배경 */
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e9ecef; /* 살짝 구분선 추가 */
+    z-index: 1000;
+}
+
+.nav-links a {
+    color: #495057; /* 메뉴 글자색 */
+    text-decoration: none;
+    margin: 0 25px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: 0.3s;
+    padding-bottom: 5px;
+}
+
+/* 마우스를 올렸을 때 올리브 그린 강조 */
+.nav-links a:hover, 
+.nav-links a.active {
+    color: #6b8e23;
+    border-bottom: 2px solid #6b8e23;
+}
+
+/* 6. 레이아웃: 중앙 정렬 컨테이너 */
+.hero-container, .about-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 150px;
+    padding-bottom: 80px;
+}
+
+/* 사진 꾸미기: 밝은 배경에 맞춰 그림자 조정 */
+.profile-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #6b8e23;
+    /* 밝은 배경에 어울리는 부드러운 그림자 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    margin-bottom: 40px;
+}
+
+/* 슬로건 스타일: 짙은 색으로 존재감 있게 */
+.slogan-text {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #1a1a1a;
+}
+
+/* 배경 캔버스: 밝은 모드에서는 투명도 조절 */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5; /* 배경 효과가 너무 튀지 않게 조절 */
+}
+
+/* 브라우저 화면 맨 끝 스크롤바 디자인: 라이트 모드용 색상 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f3f5; /* 연한 회색 트랙 */
+}
+::-webkit-scrollbar-thumb {
+    background: #adb5bd; /* 눈에 띄지 않는 차분한 바 */
+    border-radius: 10px;
+    border: 2px solid #f1f3f5; /* 바와 트랙 사이 여백 */
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6b8e23; /* 마우스 올리면 포인트 컬러로 변신 */
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="works.html">Works</a>
+        </div>
+    </nav>
+
+    <main class="hero-container">
+        <div class="profile-box">
+            <img src="kim-mirae.png" alt="김미래 프로필" class="profile-img">
+        </div>
+        
+        <div class="slogan-box">
+            <h1 id="typing-text" class="slogan-text"></h1>
+        </div>
+    </main>
+
+    <script>
+        /* --- 2. 타이핑 애니메이션 기능 --- */
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const target = document.getElementById('typing-text');
+        let index = 0;
+
+        function typeEffect() {
+            if (index < text.length) {
+                target.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeEffect, 120); // 글자 써지는 속도
+            }
+        }
+        // 페이지가 열리면 타이핑 시작
+        window.onload = typeEffect;
+
+        /* --- 3. 마우스 반응형 배경 기능 --- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let mouseX = 0, mouseY = 0;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // 마우스 움직임 감지
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function drawBackground() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 마우스 위치에 은은한 원형 그라데이션 만들기
+            // 디자인 파일이 없어도 동작을 확인할 수 있도록 기본 색상을 넣었습니다.
+            const gradient = ctx.createRadialGradient(mouseX, mouseY, 50, mouseX, mouseY, 400);
+            gradient.addColorStop(0, 'rgba(107, 142, 35, 0.2)'); // 올리브색 느낌의 투명한 빛
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            requestAnimationFrame(drawBackground);
+        }
+        drawBackground();
+
+        // 화면 크기가 바뀌면 배경 크기도 자동 조절
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

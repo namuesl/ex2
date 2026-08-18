@@ -1,0 +1,93 @@
+/* 1. 전체 분위기 설정 */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Pretendard', sans-serif;
+    /* 중앙 정렬 설정을 제거하여 스크롤바가 화면 끝으로 가게 합니다 */
+    display: block; 
+    height: auto;
+    overflow-y: visible;
+}
+
+/* 4. 네비게이션 디자인 */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(10, 10, 10, 0.8); /* 스크롤 시 글자 겹침 방지 */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+.nav-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    margin: 0 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: 0.3s;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: #6b8e23;
+    border-bottom: 2px solid #6b8e23;
+}
+
+/* 6. 레이아웃: 중앙 정렬 컨테이너 */
+.hero-container, .about-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto; /* 본문만 가운데로 모음 */
+    padding-top: 150px; /* 상단 메뉴와 안 겹치게 */
+    padding-bottom: 80px;
+}
+
+/* 사진 꾸미기 */
+.profile-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #6b8e23;
+    box-shadow: 0 0 30px rgba(107, 142, 35, 0.4);
+    margin-bottom: 40px;
+}
+
+/* 슬로건 스타일 */
+.slogan-text {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* 배경 캔버스 */
+#bg-canvas {
+    position: fixed; /* 페이지를 내려도 배경은 고정 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* 브라우저 화면 맨 끝 스크롤바 디자인 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+    background: #6b8e23;
+    border-radius: 10px;
+}

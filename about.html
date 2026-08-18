@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - About</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* about.html 페이지 전용 디자인 */
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 120px;
+            padding-bottom: 100px;
+            text-align: left;
+        }
+
+        .section-title {
+            color: #6b8e23;
+            font-size: 1.8rem;
+            border-left: 5px solid #6b8e23;
+            padding-left: 15px;
+            margin-bottom: 30px;
+            margin-top: 50px;
+        }
+
+        /* 내 역량(스킬 바) 스타일 */
+        .skill-item { margin-bottom: 25px; }
+        .skill-name { display: block; margin-bottom: 10px; font-weight: bold; }
+        
+        .skill-bar-bg {
+            background: #222;
+            height: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-bar-fill {
+            background: #6b8e23;
+            height: 100%;
+            width: 0%; /* 처음엔 0%에서 시작 */
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(107, 142, 35, 0.5);
+        }
+
+        .action-btn {
+            background: #6b8e23;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 40px;
+            transition: 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #8fb339;
+            transform: scale(1.05);
+        }
+
+        /* 경력 로드맵(타임라인) 디자인 */
+        .roadmap {
+            border-left: 2px solid #333;
+            padding-left: 30px;
+            margin-left: 10px;
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #6b8e23;
+            border: 3px solid #0a0a0a;
+            border-radius: 50%;
+        }
+
+        .roadmap-date {
+            color: #6b8e23;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .roadmap-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .roadmap-desc {
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="works.html">Works</a>
+        </div>
+    </nav>
+
+    <main class="about-container">
+        <section>
+            <h2 class="section-title">Professional Skills</h2>
+            <p style="margin-bottom: 30px;">버튼을 클릭하여 김미래의 실무 역량을 확인해 보세요.</p>
+            
+            <button class="action-btn" onclick="showSkills()">내 역량 확인하기</button>
+
+            <div class="skill-item">
+                <span class="skill-name">AI 활용 능력 (Gemini/ChatGPT/Copilot) - 95%</span>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" id="skill-ai"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <span class="skill-name">Office 자동화 (엑셀/PPT) - 90%</span>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" id="skill-oa"></div>
+                </div>
+            </div>
+
+            <div class="skill-item">
+                <span class="skill-name">데이터 분석 (Python/Tableau) - 80%</span>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" id="skill-data"></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Career Roadmap</h2>
+            <div class="roadmap">
+                <div class="roadmap-item">
+                    <div class="roadmap-date">2025.03 ~ 2026.02</div>
+                    <div class="roadmap-title">OO 기업 AI 도입 인턴</div>
+                    <div class="roadmap-desc">전사 업무 워크플로우 자동화 프로젝트 참여 및 기여</div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-date">2024.08</div>
+                    <div class="roadmap-title">제1회 AX(AI 전환) 공모전</div>
+                    <div class="roadmap-desc">생성형 AI 활용 마케팅 전략 부문 최우수상 수상</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 2. 버튼 클릭 시 스킬 바가 차오르게 하는 애니메이션 함수
+        function showSkills() {
+            // 각각의 이름표(ID)를 찾아가서 지정된 수치만큼 너비를 늘려줍니다.
+            document.getElementById('skill-ai').style.width = '95%';
+            document.getElementById('skill-oa').style.width = '90%';
+            document.getElementById('skill-data').style.width = '80%';
+        }
+    </script>
+</body>
+</html>
